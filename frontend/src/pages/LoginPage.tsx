@@ -2,7 +2,6 @@ import { useState, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'motion/react';
 import {
-  BriefcaseBusiness,
   Mail,
   LockKeyhole,
   Eye,
@@ -14,6 +13,7 @@ import {
 import axios from 'axios';
 import { useAuth } from '../context/AuthContext';
 import AppearanceSwitcher from '../components/AppearanceSwitcher';
+import Brand from '../components/Brand';
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -48,29 +48,23 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#11121b] px-4 py-12">
-      <div className="fixed right-5 top-5 z-[200]">
-        <AppearanceSwitcher />
-      </div>
-
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-slate-50 px-4 py-12 dark:bg-[#11121b]">
       {/* Background decoration */}
       <div className="pointer-events-none absolute -left-40 -top-40 h-[500px] w-[500px] rounded-full bg-indigo-600/20 blur-[120px]" />
       <div className="pointer-events-none absolute -bottom-40 -right-40 h-[500px] w-[500px] rounded-full bg-violet-600/20 blur-[120px]" />
 
       <div className="relative z-10 w-full max-w-[440px]">
+        <div className="mb-4 flex justify-end">
+          <AppearanceSwitcher />
+        </div>
+
         {/* Brand */}
         <motion.div
           initial={{ opacity: 0, y: -12 }}
           animate={{ opacity: 1, y: 0 }}
           className="mb-8 flex flex-col items-center"
         >
-          <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-lg shadow-indigo-950/40">
-            <BriefcaseBusiness size={23} />
-          </div>
-          <h1 className="text-2xl font-bold tracking-tight text-white">Nexora</h1>
-          <p className="mt-1 text-[10px] font-semibold tracking-[0.24em] text-slate-500">
-            BUSINESS OS
-          </p>
+          <Brand surface="dark" className="h-16 max-w-[16rem]" />
         </motion.div>
 
         {/* Login card */}

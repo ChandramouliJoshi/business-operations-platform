@@ -87,3 +87,12 @@ The next safe increment is to establish and verify the historical production mig
 - The earlier Supabase-host failure and unavailable-local-listener attempts were infrastructure-only preflight attempts and did not modify those databases.
 - Browser QA was not claimed as passed. Registration through logout, responsive/theme checks and console/network inspection remain pending in a browser that can reach the deployment or forwarded local URL.
 - Migration review confirms the prepared SQL is additive: existing workflow rows receive `is_active = true`, existing transitions remain unrestricted because `allowed_role_id` is nullable, and the foreign key references `roles(id)` without delete cascades. No historical Prisma baseline was found, so staging baseline verification remains a deployment prerequisite.
+
+## Password recovery increment
+
+- Added public forgot-password and reset-password screens with centralized password-policy validation, confirmation validation, loading/error/success states and existing Nexora branding.
+- Added secure backend recovery endpoints with generic account responses, hashed 20-minute single-use tokens, atomic token claiming, bcrypt cost 12 password hashing and JWT invalidation after reset.
+- Replaced timestamp-only session invalidation with an additive `users.token_version` counter included in JWTs and incremented atomically during password reset. Forgot-password throttling now has independent IP and email buckets.
+- Added additive migration `backend/prisma/migrations/20261129120000_add_password_reset_tokens/migration.sql`; it has not been applied outside the isolated test workflow.
+- No email provider was previously configured. Production delivery requires Resend credentials (`RESEND_API_KEY`, `RESEND_FROM_EMAIL`) and `PASSWORD_RESET_URL`. The test-only token handoff is disabled by default.
+- Backend unit tests: 47/47 across 34 files; frontend tests: 3/3; backend/frontend builds and Prisma validation passed. Recovery E2E execution remains blocked in this Codex environment because the local PostgreSQL schema-engine connection could not be completed, despite the safety helper resolving `localhost:5432/nexora_e2e_test`.

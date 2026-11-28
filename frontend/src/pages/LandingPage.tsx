@@ -3,24 +3,11 @@ import { useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   ArrowDownRight, ArrowRight, ArrowUpRight, Check, CheckCircle2,
-  Command, FileText, GitBranch, Menu,
+  FileText, GitBranch, Menu,
   ShieldCheck, Users, X,
 } from 'lucide-react';
 import AppearanceSwitcher from '../components/AppearanceSwitcher';
-
-function Brand() {
-  return (
-    <div className="flex items-center gap-3">
-      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-lg shadow-indigo-500/20">
-        <Command size={19} />
-      </span>
-      <span>
-        <span className="block text-[19px] font-extrabold leading-none tracking-[-0.07em]">nexora</span>
-        <span className="mt-1 block text-xs font-bold tracking-[0.24em] text-slate-500">BUSINESS OS</span>
-      </span>
-    </div>
-  );
-}
+import Brand from '../components/Brand';
 
 function Eyebrow({ children }: { children: ReactNode }) {
   return (

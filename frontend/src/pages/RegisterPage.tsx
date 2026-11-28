@@ -3,7 +3,6 @@ import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'motion/react';
 import {
-  BriefcaseBusiness,
   User,
   Mail,
   LockKeyhole,
@@ -16,8 +15,11 @@ import {
 } from 'lucide-react';
 import axios from 'axios';
 import { useAuth } from '../context/AuthContext';
-import PasswordStrength from '../components/PasswordStrength.tsx';
+import PasswordStrength, {
+  isPasswordValid,
+} from '../components/PasswordStrength.tsx';
 import AppearanceSwitcher from '../components/AppearanceSwitcher';
+import Brand from '../components/Brand';
 
 export default function RegisterPage() {
   const { register } = useAuth();
@@ -38,8 +40,10 @@ export default function RegisterPage() {
     e.preventDefault();
     setError('');
 
-    if (password.length < 8) {
-      setError('Password must contain at least 8 characters.');
+    if (!isPasswordValid(password)) {
+      setError(
+        'Password must be 8–128 characters and include an uppercase letter, a lowercase letter, a number, and a special character.',
+      );
       return;
     }
 
@@ -78,32 +82,23 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#11121b] px-4 py-10">
-      <div className="fixed right-5 top-5 z-[200]">
-        <AppearanceSwitcher />
-      </div>
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-slate-50 px-4 py-10 dark:bg-[#11121b]">
       {/* Background decoration */}
       <div className="pointer-events-none absolute -left-40 -top-40 h-[500px] w-[500px] rounded-full bg-indigo-600/20 blur-[120px]" />
       <div className="pointer-events-none absolute -bottom-40 -right-40 h-[500px] w-[500px] rounded-full bg-violet-600/20 blur-[120px]" />
 
       <div className="relative z-10 w-full max-w-[460px]">
+        <div className="mb-4 flex justify-end">
+          <AppearanceSwitcher />
+        </div>
+
         {/* Brand */}
         <motion.div
           initial={{ opacity: 0, y: -12 }}
           animate={{ opacity: 1, y: 0 }}
           className="mb-7 flex flex-col items-center"
         >
-          <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-lg shadow-indigo-950/40">
-            <BriefcaseBusiness size={23} />
-          </div>
-
-          <h1 className="text-2xl font-bold tracking-tight text-white">
-            Nexora
-          </h1>
-
-          <p className="mt-1 text-[10px] font-semibold tracking-[0.24em] text-slate-500">
-            BUSINESS OS
-          </p>
+          <Brand surface="dark" className="h-16 max-w-[16rem]" />
         </motion.div>
 
         {/* Registration card */}
@@ -188,12 +183,7 @@ export default function RegisterPage() {
 
             {/* Password */}
             <div>
-              <label
-                htmlFor="password"
-                className="mb-2 block text-xs font-semibold text-slate-700"
-              >
-                Password
-              </label>
+              <div className="mb-2 flex items-center justify-between"><label htmlFor="password" className="text-xs font-semibold text-slate-700">Password</label><Link to="/forgot-password" className="text-xs font-semibold text-indigo-600 transition hover:text-indigo-800">Forgot password?</Link></div>
 
               <div className="relative">
                 <LockKeyhole

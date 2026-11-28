@@ -19,6 +19,7 @@ import {
 import api from '../lib/api';
 import { useAuth } from '../context/AuthContext';
 import AppearanceSwitcher from '../components/AppearanceSwitcher';
+import Brand from '../components/Brand';
 
 interface Organization {
   id: string;
@@ -155,20 +156,7 @@ export default function OrganizationSelectionPage() {
       {/* Header */}
       <header className="border-b border-slate-200/80 bg-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-10">
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-lg shadow-indigo-500/20">
-              <Building2 size={21} />
-            </div>
-
-            <div>
-              <h1 className="text-xl font-bold tracking-tight text-slate-900">
-                nexora
-              </h1>
-              <p className="text-[11px] font-medium tracking-widest text-slate-400">
-                BUSINESS OS
-              </p>
-            </div>
-          </div>
+          <Brand className="h-11 max-w-[11rem]" />
 
           <div className="flex items-center gap-3">
             <AppearanceSwitcher />

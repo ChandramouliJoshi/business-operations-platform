@@ -1,5 +1,5 @@
 
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import type { ReactNode } from 'react';
 
 import Dashboard from './Dashboard';
@@ -10,6 +10,8 @@ import OrganizationSelectionPage from './pages/OrganizationSelectionPage';
 import ProtectedRoute from './components/ProtectedRoute';
 import AppearanceSwitcher from './components/AppearanceSwitcher';
 import NotificationsPage from './pages/NotificationsPage';
+import ForgotPasswordPage from './pages/ForgotPasswordPage';
+import ResetPasswordPage from './pages/ResetPasswordPage';
 import { useAuth } from './context/AuthContext';
 
 function PublicRoute({ children }: { children: ReactNode }) {
@@ -35,11 +37,7 @@ export default function App() {
 
   return (
     <>
-      {/* Global appearance switcher */}
-      <div className="fixed bottom-6 right-6 z-[100]">
-        <AppearanceSwitcher />
-      </div>
-
+      <StandaloneAppearance />
       <Routes>
         {/* Public routes */}
         <Route
@@ -68,6 +66,9 @@ export default function App() {
             </PublicRoute>
           }
         />
+
+        <Route path="/forgot-password" element={<PublicRoute><ForgotPasswordPage /></PublicRoute>} />
+        <Route path="/reset-password" element={<PublicRoute><ResetPasswordPage /></PublicRoute>} />
 
         {/* Protected routes */}
         <Route element={<ProtectedRoute />}>
@@ -98,5 +99,26 @@ export default function App() {
         />
       </Routes>
     </>
+  );
+}
+
+function StandaloneAppearance() {
+  const location = useLocation();
+  const view = new URLSearchParams(location.search).get('view');
+  const isStandaloneView =
+    location.pathname === '/notifications' ||
+    (location.pathname.startsWith('/workspace/') &&
+      ['projects', 'team', 'operations', 'audit'].includes(view ?? ''));
+
+  if (!isStandaloneView) return null;
+
+  return (
+    <div className="pointer-events-none absolute inset-x-0 top-5 z-[100]">
+      <div className="mx-auto flex max-w-6xl justify-end px-5 md:px-10">
+        <div className="pointer-events-auto">
+          <AppearanceSwitcher />
+        </div>
+      </div>
+    </div>
   );
 }

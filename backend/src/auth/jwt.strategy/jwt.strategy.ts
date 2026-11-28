@@ -1,7 +1,8 @@
 
-import { Injectable } from '@nestjs/common';
+import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { PassportStrategy } from '@nestjs/passport';
 import { ExtractJwt, Strategy } from 'passport-jwt';
+import { PrismaService } from '../../prisma/prisma.service.js';
 
 function getJwtSecret(): string {
   const secret = process.env.JWT_SECRET;
@@ -17,7 +18,7 @@ function getJwtSecret(): string {
 
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
-  constructor() {
+  constructor(private readonly prisma: PrismaService) {
     super({
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
       ignoreExpiration: false,
@@ -25,10 +26,19 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     });
   }
 
-  async validate(payload: { sub: string; email: string }) {
+  async validate(payload: { sub: string; email: string; iat?: number; token_version?: number }) {
+    const user = await this.prisma.users.findUnique({
+      where: { id: payload.sub },
+      select: { id: true, email: true, token_version: true },
+    });
+
+    if (!user || (payload.token_version ?? 0) !== user.token_version) {
+      throw new UnauthorizedException('Session is no longer valid');
+    }
+
     return {
-      userId: payload.sub,
-      email: payload.email,
+      userId: user.id,
+      email: user.email,
     };
   }
 }

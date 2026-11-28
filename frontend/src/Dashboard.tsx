@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { Activity, ArrowLeft, FolderKanban, LogOut, Plus, RefreshCw, Users } from 'lucide-react';
 import api from './lib/api';
 import AppearanceSwitcher from './components/AppearanceSwitcher';
+import Brand from './components/Brand';
 import { useAuth } from './context/AuthContext';
 import ProjectsPage from './pages/ProjectsPage';
 import TeamPage from './pages/TeamPage';
@@ -52,7 +53,7 @@ export default function Dashboard() {
 
   return <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#11121b] dark:text-slate-100">
     <aside className="fixed inset-y-0 left-0 hidden w-64 border-r border-slate-200 bg-[#171923] px-5 py-6 text-slate-300 md:flex md:flex-col dark:border-white/10">
-      <Link to="/organizations" className="mb-10 flex items-center gap-3 text-lg font-semibold text-white"><span className="grid h-9 w-9 place-items-center rounded-xl bg-indigo-500 text-sm font-bold">N</span>Nexora</Link>
+      <Link to="/organizations" className="mb-10 flex items-center" aria-label="Nexora organizations"><Brand className="h-10 max-w-[9.5rem]" /></Link>
       <p className="mb-3 px-3 text-xs font-semibold uppercase tracking-wider text-slate-500">Workspace</p>
       <nav className="space-y-1"><Link to={`/workspace/${organizationId}`} className="flex items-center gap-3 rounded-xl bg-white/10 px-3 py-2.5 text-sm text-white"><Activity size={17} />Overview</Link><Link to={`/workspace/${organizationId}?view=projects`} className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm hover:bg-white/10"><FolderKanban size={17} />Projects</Link><Link to="/organizations" className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm hover:bg-white/10"><Users size={17} />Organizations</Link><Link to={`/workspace/${organizationId}?view=team`} className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm hover:bg-white/10"><Users size={17} />Team & access</Link><Link to={`/workspace/${organizationId}?view=operations`} className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm hover:bg-white/10"><Activity size={17} />Operations</Link></nav>
       <button onClick={signOut} className="mt-auto flex items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm hover:bg-white/10"><LogOut size={17} />Sign out</button>

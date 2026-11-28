@@ -56,3 +56,11 @@ docker stop nexora-e2e-postgres
 ```
 
 This procedure must only be used when Docker is connected to its local engine. The final verification used the separately provisioned local PostgreSQL 18.6 database at `localhost:5432/nexora_e2e_test`; all five E2E suites passed with 28/28 tests. A CI service container or separately provisioned disposable PostgreSQL instance can be substituted; its connection string must be supplied through `NEXORA_E2E_DATABASE_URL` or the ignored test environment file and must not match either development or production configuration.
+
+## Password recovery migration
+
+`backend/prisma/migrations/20261129120000_add_password_reset_tokens/migration.sql` is an additive migration for secure password recovery. It adds `users.password_changed_at` and the `password_reset_tokens` table with hashed-token uniqueness, expiry/usage timestamps, indexes and a cascading user foreign key. It does not reset, rewrite or delete existing user records. The migration has been validated against the Prisma schema but was not applied to development, Supabase, staging or production.
+
+The current E2E attempt verified the target as `localhost:5432/nexora_e2e_test` and confirmed development isolation, but the Codex execution environment could not complete the Prisma schema-engine connection. Run `npm run db:push:test` and `npm run test:e2e` manually from the normal Windows environment only after re-verifying that exact isolated target.
+
+`backend/prisma/migrations/20261129123000_add_user_token_version/migration.sql` is a second additive password-recovery migration. It adds `users.token_version INTEGER NOT NULL DEFAULT 0`; existing users remain at version 0 and existing data is preserved. It has not been executed against any database.
