@@ -43,7 +43,7 @@ export default function ForgotPasswordPage() {
       <div className="relative z-10 w-full max-w-[440px]">
         <div className="mb-4 flex justify-end"><AppearanceSwitcher /></div>
         <motion.div initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} className="mb-8 flex justify-center">
-          <Brand surface="dark" className="h-16 max-w-[16rem]" />
+          <Brand surface="theme" className="h-16 max-w-[16rem]" />
         </motion.div>
 
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="rounded-2xl border border-white/10 bg-white/[0.97] p-7 shadow-2xl shadow-black/30 sm:p-9">

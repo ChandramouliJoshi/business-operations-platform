@@ -64,7 +64,7 @@ export default function LoginPage() {
           animate={{ opacity: 1, y: 0 }}
           className="mb-8 flex flex-col items-center"
         >
-          <Brand surface="dark" className="h-16 max-w-[16rem]" />
+          <Brand surface="theme" className="h-16 max-w-[16rem]" />
         </motion.div>
 
         {/* Login card */}

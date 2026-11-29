@@ -98,7 +98,7 @@ export default function RegisterPage() {
           animate={{ opacity: 1, y: 0 }}
           className="mb-7 flex flex-col items-center"
         >
-          <Brand surface="dark" className="h-16 max-w-[16rem]" />
+          <Brand surface="theme" className="h-16 max-w-[16rem]" />
         </motion.div>
 
         {/* Registration card */}
