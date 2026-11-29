@@ -14,4 +14,4 @@ ON "workflow_transitions"("allowed_role_id");
 ALTER TABLE "workflow_transitions"
 ADD CONSTRAINT "fk_transitions_allowed_role"
 FOREIGN KEY ("allowed_role_id") REFERENCES "roles"("id")
-ON DELETE NO ACTION ON UPDATE NO ACTION;
+ON DELETE SET NULL ON UPDATE NO ACTION;

@@ -26,6 +26,17 @@ if (
   throw new Error('Test DATABASE_URL must be a PostgreSQL connection URL.');
 }
 
+const databaseName = parsedUrl.pathname.replace(/^\/+/, '');
+if (
+  !['localhost', '127.0.0.1', '::1'].includes(parsedUrl.hostname) ||
+  parsedUrl.port !== '5432' ||
+  databaseName !== 'nexora_e2e_test'
+) {
+  throw new Error(
+    'SAFETY BLOCK: E2E tests must target only localhost:5432/nexora_e2e_test.',
+  );
+}
+
 console.info(`E2E database target: ${parsedUrl.hostname}${parsedUrl.pathname}`);
 
 if (process.env.NODE_ENV !== 'test') {

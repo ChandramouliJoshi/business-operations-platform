@@ -30,6 +30,17 @@ if (!['postgres:', 'postgresql:'].includes(testUrl.protocol)) {
   throw new Error('Test database must use PostgreSQL.');
 }
 
+const testDatabaseName = testUrl.pathname.replace(/^\/+/, '');
+if (
+  !['localhost', '127.0.0.1', '::1'].includes(testUrl.hostname) ||
+  testUrl.port !== '5432' ||
+  testDatabaseName !== 'nexora_e2e_test'
+) {
+  throw new Error(
+    'SAFETY BLOCK: E2E tests must target only localhost:5432/nexora_e2e_test.',
+  );
+}
+
 // Verify the test database is not the development database.
 if (existsSync('.env')) {
   const devEnv = dotenv.parse(readFileSync('.env'));

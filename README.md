@@ -283,12 +283,28 @@ The following are explicitly not represented as completed production capabilitie
 
 ## Screenshots
 
-Screenshots are not currently committed to the repository.
+The following screenshots were generated from the running Nexora frontend at 1440×1000, with the mobile-specific artifacts captured at 390×844. Authenticated screens use deterministic mocked API responses and contain no real credentials or organization data.
 
-- _Placeholder: landing page on desktop._
-- _Placeholder: authenticated dashboard with analytics._
-- _Placeholder: Projects and Tasks workspace._
-- _Placeholder: Team & Access and Operations views._
+| Screen | Preview |
+| --- | --- |
+| Login | ![Nexora login](docs/screenshots/login.png) |
+| Registration | ![Nexora registration](docs/screenshots/register.png) |
+| Dashboard — dark | ![Nexora dashboard dark](docs/screenshots/dashboard-dark.png) |
+| Dashboard — light | ![Nexora dashboard light](docs/screenshots/dashboard-light.png) |
+| Projects and tasks | ![Nexora projects](docs/screenshots/projects.png) |
+| Team and departments | ![Nexora team](docs/screenshots/team.png) |
+| Operations and approvals | ![Nexora operations](docs/screenshots/operations.png) |
+| Notifications | ![Nexora notifications](docs/screenshots/notifications.png) |
+| Audit logs | ![Nexora audit logs](docs/screenshots/audit.png) |
+| Mobile navigation | ![Nexora mobile navigation](docs/screenshots/mobile-navigation.png) |
+| Operations modal | ![Nexora operations modal](docs/screenshots/operations-modal.png) |
 
-Add screenshots only after capturing them from a safe local or deployed environment; do not include credentials, reset tokens or private organization data.
+Regenerate the screenshots with:
+
+```bash
+cd frontend
+npm run screenshots
+```
+
+The script starts a local Vite server, mocks only frontend API responses, captures the configured scenarios with Chromium, and writes images to `docs/screenshots/`. It does not connect to a backend or database.
 

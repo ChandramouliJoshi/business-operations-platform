@@ -125,7 +125,7 @@ describe('authenticated navigation and dashboard', () => {
     await user.click(menu);
     expect(screen.getByRole('dialog', { name: 'Workspace navigation' })).toBeInTheDocument();
     expect(menu).toHaveAttribute('aria-expanded', 'true');
-    fireEvent.keyDown(document, { key: 'Escape' });
+    await user.keyboard('{Escape}');
     expect(screen.queryByRole('dialog', { name: 'Workspace navigation' })).not.toBeInTheDocument();
     await user.click(menu);
     await user.click(within(screen.getByRole('dialog', { name: 'Workspace navigation' })).getByRole('button', { name: 'Sign out' }));
