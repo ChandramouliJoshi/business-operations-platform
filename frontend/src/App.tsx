@@ -1,18 +1,23 @@
 
+import { lazy, Suspense, type ReactNode } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
-import type { ReactNode } from 'react';
 
-import Dashboard from './Dashboard';
-import LandingPage from './pages/LandingPage';
-import LoginPage from './pages/LoginPage';
-import RegisterPage from './pages/RegisterPage';
-import OrganizationSelectionPage from './pages/OrganizationSelectionPage';
 import ProtectedRoute from './components/ProtectedRoute';
 import AppearanceSwitcher from './components/AppearanceSwitcher';
-import NotificationsPage from './pages/NotificationsPage';
-import ForgotPasswordPage from './pages/ForgotPasswordPage';
-import ResetPasswordPage from './pages/ResetPasswordPage';
 import { useAuth } from './context/AuthContext';
+
+const Dashboard = lazy(() => import('./Dashboard'));
+const LandingPage = lazy(() => import('./pages/LandingPage'));
+const LoginPage = lazy(() => import('./pages/LoginPage'));
+const RegisterPage = lazy(() => import('./pages/RegisterPage'));
+const OrganizationSelectionPage = lazy(() => import('./pages/OrganizationSelectionPage'));
+const NotificationsPage = lazy(() => import('./pages/NotificationsPage'));
+const ForgotPasswordPage = lazy(() => import('./pages/ForgotPasswordPage'));
+const ResetPasswordPage = lazy(() => import('./pages/ResetPasswordPage'));
+
+function RouteFallback() {
+  return <div className="flex min-h-screen items-center justify-center bg-slate-50 text-slate-500 dark:bg-[#11121b] dark:text-slate-300"><div role="status" className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm shadow-sm dark:border-white/10 dark:bg-white/[0.03]">Loading Nexora…</div></div>;
+}
 
 function PublicRoute({ children }: { children: ReactNode }) {
   const { isAuthenticated, loading } = useAuth();
@@ -38,6 +43,7 @@ export default function App() {
   return (
     <>
       <StandaloneAppearance />
+      <Suspense fallback={<RouteFallback />}>
       <Routes>
         {/* Public routes */}
         <Route
@@ -98,6 +104,7 @@ export default function App() {
           }
         />
       </Routes>
+      </Suspense>
     </>
   );
 }
